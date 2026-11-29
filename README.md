@@ -25,7 +25,7 @@ MorningNewsApp/
 │   ├── Models/Models.swift           // 新闻、天气、简报数据模型
 │   ├── Services/
 │   │   ├── WeatherService.swift       // 天气服务（示例数据，可接真实 API）
-│   │   ├── DeviceInfoService.swift   // 电池电量与状态
+│   │   ├── DeviceInfoService.swift     // 电池电量与状态
 │   │   └── NewsService.swift         // 新闻示例数据
 │   ├── ViewModels/MorningViewModel.swift // 简报组装、加载、朗读
 │   └── Views/
@@ -67,12 +67,12 @@ MorningNewsApp/
 
 - 触发方式：push 到 `main`、Pull Request、或手动 `workflow_dispatch`。
 - Runner：`macos-latest`。
-- CI 步骤：检出代码 → 安装 XcodeGen → `xcodegen generate` 生成 `.xcodeproj` → `xcodebuild` Release 构建（`CODE_SIGNING_ALLOWED=NO`）。
+- CI 步骤：检出代码 → 安装 XcodeGen → `xcodegen generate` → Archive → 导出未签名 IPA → 上传 Actions artifact（`MorningNewsApp-ipa`，保留 14 天）。
 - Scheme：`MorningNewsApp`，对应 App target `MorningNewsApp`。
 - 部署目标：iOS 17.0；Bundle ID：`com.andytransport.morningnewsapp`。
 
-## IPA 构建流程（需 macOS + Xcode）
-云端 Linux 环境不能直接生成已签名 IPA；完整步骤：
+## IPA 获取与签名说明
+CI 导出的是未签名 IPA，可在 Actions 产物 `MorningNewsApp-ipa` 中下载；云端 Linux 环境不能直接生成已签名 IPA。真机安装流程：
 
 1. 在 macOS 上用 Xcode 打开由 XcodeGen 生成的 `MorningNewsApp.xcodeproj`。
 2. 配置 Bundle Identifier、团队签名、部署目标。

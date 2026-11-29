@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    name: Build on macOS runner
+    name: Build and export IPA on macOS runner
     runs-on: macos-latest
 
     steps:
@@ -27,15 +27,33 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
-      - name: Build iOS app
+      - name: Archive iOS app
         run: |
           xcodebuild \
             -project MorningNewsApp.xcodeproj \
             -scheme MorningNewsApp \
             -destination 'generic/platform=iOS' \
             -configuration Release \
+            -archivePath build/MorningNewsApp.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            archive
+
+      - name: Export unsigned IPA
+        run: |
+          mkdir -p build/ipa
+          xcodebuild \
+            -exportArchive \
+            -archivePath build/MorningNewsApp.xcarchive \
+            -exportOptionsPlist MorningNewsApp/ExportOptions/ExportOptions.plist \
+            -exportPath build/ipa \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MorningNewsApp-ipa
+          path: build/ipa/*.ipa
+          retention-days: 14
 
       - name: Verify Swift sources exist
         run: |
