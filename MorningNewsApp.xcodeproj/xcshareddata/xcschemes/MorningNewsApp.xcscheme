@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme
+    LastUpgradeVersion = "1500"
+    version = "1.7">
+    <BuildAction
+        parallelizeBuildables = "YES"
+        buildImplicitDependencies = "YES">
+        <BuildActionEntries>
+            <BuildActionEntry
+                buildForTesting = "YES"
+                buildForRunning = "YES"
+                buildForProfiling = "YES"
+                buildForArchiving = "YES"
+                buildForAnalyzing = "YES">
+                <BuildableReference
+                    BuildableIdentifier = "primary"
+                    BlueprintIdentifier = "MorningNewsApp"
+                    BuildableName = "MorningNewsApp.app"
+                    BlueprintName = "MorningNewsApp"
+                    ReferencedContainer = "container:MorningNewsApp.xcodeproj"/>
+            </BuildActionEntry>
+        </BuildActionEntries>
+    </BuildAction>
+    <RunAction
+        runStyle = "0"
+        executable = "MorningNewsApp.app">
+        <MacroExpansion>
+            <BuildableReference
+                BuildableIdentifier = "primary"
+                BlueprintIdentifier = "MorningNewsApp"
+                BuildableName = "MorningNewsApp.app"
+                BlueprintName = "MorningNewsApp"
+                ReferencedContainer = "container:MorningNewsApp.xcodeproj"/>
+        </MacroExpansion>
+    </RunAction>
+    <ProfileAction
+        shouldUseLaunchSchemeArgsEnv = "YES">
+        <BuildableProductRunnable
+            RunnableDebugDocumentIdentifier = "primary">
+            <BuildableReference
+                BuildableIdentifier = "primary"
+                BlueprintIdentifier = "MorningNewsApp"
+                BuildableName = "MorningNewsApp.app"
+                BlueprintName = "MorningNewsApp"
+                ReferencedContainer = "container:MorningNewsApp.xcodeproj"/>
+        </BuildableProductRunnable>
+    </ProfileAction>
+    <AnalyzeAction
+        buildConfiguration = "Debug"/>
+    <ArchiveAction
+        buildConfiguration = "Release"
+        revealArchiveInOrganizer = "YES"/>
+</Scheme>

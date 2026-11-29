@@ -63,17 +63,18 @@ MorningNewsApp/
 
 ## GitHub Actions macOS Runner 构建
 
-仓库已包含 `.github/workflows/macos-build.yml`：
+仓库已包含 `.github/workflows/macos-build.yml` 和 XcodeGen 配置 `project.yml`：
 
 - 触发方式：push 到 `main`、Pull Request、或手动 `workflow_dispatch`。
 - Runner：`macos-latest`。
-- 当前步骤：检出代码、打印 Xcode/Swift 版本、校验 Swift 源文件存在。
-- 待补全：加入 Xcode 工程文件（`.xcodeproj`/`.xcworkspace`）后，取消 workflow 中 `xcodebuild` 步骤注释，替换工程名和 Scheme，即可在 runner 上执行 Release 构建。
+- CI 步骤：检出代码 → 安装 XcodeGen → `xcodegen generate` 生成 `.xcodeproj` → `xcodebuild` Release 构建（`CODE_SIGNING_ALLOWED=NO`）。
+- Scheme：`MorningNewsApp`，对应 App target `MorningNewsApp`。
+- 部署目标：iOS 17.0；Bundle ID：`com.andytransport.morningnewsapp`。
 
 ## IPA 构建流程（需 macOS + Xcode）
 云端 Linux 环境不能直接生成已签名 IPA；完整步骤：
 
-1. 在 macOS 上用 Xcode 打开本项目（需补全 Xcode 工程文件 `.xcodeproj`，或用 Xcode 新建 SwiftUI App 后把源文件拷入）。
+1. 在 macOS 上用 Xcode 打开由 XcodeGen 生成的 `MorningNewsApp.xcodeproj`。
 2. 配置 Bundle Identifier、团队签名、部署目标。
 3. 连接真机，Archive 构建。
 4. 在 Organizer 中导出未签名或签名 IPA；按现有城轨通项目方式用个人 Apple ID 签名安装。

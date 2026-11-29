@@ -21,16 +21,21 @@ jobs:
           xcodebuild -version
           swift --version
 
-      # 当前仓库尚未包含 .xcodeproj/.xcworkspace。
-      # 补全 Xcode 工程后，把下面一段取消注释并替换 scheme/工程名：
-      # - name: Build iOS app
-      #   run: |
-      #     xcodebuild \
-      #       -project MorningNewsApp.xcodeproj \
-      #       -scheme MorningNewsApp \
-      #       -destination 'generic/platform=iOS' \
-      #       -configuration Release \
-      #       build
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iOS app
+        run: |
+          xcodebuild \
+            -project MorningNewsApp.xcodeproj \
+            -scheme MorningNewsApp \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            build
 
       - name: Verify Swift sources exist
         run: |
