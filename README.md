@@ -61,8 +61,17 @@ MorningNewsApp/
 - RSS Feed 解析：抓取 feed XML，提取标题、摘要、发布时间、链接。
 - 远程 JSON：后端返回 `NewsArticle` 对应字段。
 
+## GitHub Actions macOS Runner 构建
+
+仓库已包含 `.github/workflows/macos-build.yml`：
+
+- 触发方式：push 到 `main`、Pull Request、或手动 `workflow_dispatch`。
+- Runner：`macos-latest`。
+- 当前步骤：检出代码、打印 Xcode/Swift 版本、校验 Swift 源文件存在。
+- 待补全：加入 Xcode 工程文件（`.xcodeproj`/`.xcworkspace`）后，取消 workflow 中 `xcodebuild` 步骤注释，替换工程名和 Scheme，即可在 runner 上执行 Release 构建。
+
 ## IPA 构建流程（需 macOS + Xcode）
-云端环境不能直接生成已签名 IPA；完整步骤：
+云端 Linux 环境不能直接生成已签名 IPA；完整步骤：
 
 1. 在 macOS 上用 Xcode 打开本项目（需补全 Xcode 工程文件 `.xcodeproj`，或用 Xcode 新建 SwiftUI App 后把源文件拷入）。
 2. 配置 Bundle Identifier、团队签名、部署目标。
