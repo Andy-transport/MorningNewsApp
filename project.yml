@@ -15,9 +15,6 @@ targets:
     platform: iOS
     sources:
       - path: MorningNewsApp
-    resources:
-      - path: MorningNewsApp/Resources
-        optional: true
     info:
       path: MorningNewsApp/SupportingFiles/Info.plist
       properties:
@@ -32,5 +29,6 @@ targets:
 
 schemes:
   MorningNewsApp:
-    target:
-      MorningNewsApp: debug
+    build:
+      targets:
+        MorningNewsApp: all
